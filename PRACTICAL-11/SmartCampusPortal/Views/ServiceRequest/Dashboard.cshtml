@@ -1,0 +1,39 @@
+@model SmartCampusPortal.Models.DashboardSummary
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<h2>Service Request Dashboard</h2>
+
+<div class="cards">
+    <div class="card">
+        <div class="num">@Model.Total</div>
+        <div class="label">Total requests</div>
+    </div>
+    <div class="card">
+        <div class="num">@Model.Pending</div>
+        <div class="label">Pending</div>
+    </div>
+    <div class="card">
+        <div class="num">@Model.InProgress</div>
+        <div class="label">In progress</div>
+    </div>
+    <div class="card">
+        <div class="num">@Model.Completed</div>
+        <div class="label">Completed</div>
+    </div>
+    <div class="card">
+        <div class="num">@Model.HighPriority</div>
+        <div class="label">High priority (open)</div>
+    </div>
+</div>
+
+<p>Completed: <strong>@Model.CompletionPercent%</strong></p>
+<div class="bar">
+    <div class="fill" style="width:@(Model.CompletionPercent)%"></div>
+</div>
+
+<p style="margin-top:20px">
+    @Html.ActionLink("View all requests", "Index", new { }, new { @class = "btn" })
+    <a class="btn btn-light" href="@Url.Content("~/api/ServiceApi/Summary")" target="_blank">Same numbers from the API</a>
+</p>

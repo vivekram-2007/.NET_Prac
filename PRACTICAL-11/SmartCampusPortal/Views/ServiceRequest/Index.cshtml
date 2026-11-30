@@ -1,0 +1,63 @@
+@model List<SmartCampusPortal.Models.ServiceRequest>
+@using SmartCampusPortal.Models
+@{
+    ViewBag.Title = "All Requests";
+    string selectedStatus = (string)ViewBag.Status ?? "All";
+}
+
+<h2>Service Requests</h2>
+
+@using (Html.BeginForm("Index", "ServiceRequest", FormMethod.Get, new { @class = "filters" }))
+{
+    <input type="text" name="search" value="@ViewBag.Search" placeholder="Search name, department, description" />
+    @Html.DropDownList("status", new SelectList(Lookups.StatusFilters, selectedStatus))
+    <input type="submit" value="Filter" class="btn" />
+    @Html.ActionLink("Reset", "Index", new { }, new { @class = "btn btn-light" })
+}
+
+<p>@Html.ActionLink("Create New Request", "Create", new { }, new { @class = "btn" })</p>
+
+@if (Model.Count == 0)
+{
+    <p>No service requests found.</p>
+}
+else
+{
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Department</th>
+            <th>Service</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.RequestId</td>
+                <td>@item.StudentName</td>
+                <td>@item.Department</td>
+                <td>@item.ServiceType</td>
+                <td>@item.Description</td>
+                <td class="@(item.Priority == "High" ? "high" : "")">@item.Priority</td>
+                <td><span class="badge @item.Status.Replace(" ", "").ToLower()">@item.Status</span></td>
+                <td>@item.RequestDate.ToString("dd MMM yyyy")</td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = item.RequestId }) |
+                    @Html.ActionLink("Edit", "Edit", new { id = item.RequestId }) |
+                    @using (Html.BeginForm("Delete", "ServiceRequest", new { id = item.RequestId }, FormMethod.Post,
+                        new { @class = "inline", onsubmit = "return confirm('Delete this request?');" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="linkbtn">Delete</button>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+}

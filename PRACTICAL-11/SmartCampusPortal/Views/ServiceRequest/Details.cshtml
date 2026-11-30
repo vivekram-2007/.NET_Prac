@@ -1,0 +1,34 @@
+@model SmartCampusPortal.Models.ServiceRequest
+@{
+    ViewBag.Title = "Request Details";
+}
+
+<h2>Request #@Model.RequestId</h2>
+
+<dl>
+    <dt>@Html.DisplayNameFor(m => m.StudentName)</dt>
+    <dd>@Html.DisplayFor(m => m.StudentName)</dd>
+
+    <dt>@Html.DisplayNameFor(m => m.Department)</dt>
+    <dd>@Html.DisplayFor(m => m.Department)</dd>
+
+    <dt>@Html.DisplayNameFor(m => m.ServiceType)</dt>
+    <dd>@Html.DisplayFor(m => m.ServiceType)</dd>
+
+    <dt>@Html.DisplayNameFor(m => m.Description)</dt>
+    <dd>@Html.DisplayFor(m => m.Description)</dd>
+
+    <dt>@Html.DisplayNameFor(m => m.Priority)</dt>
+    <dd>@Html.DisplayFor(m => m.Priority)</dd>
+
+    <dt>@Html.DisplayNameFor(m => m.Status)</dt>
+    <dd><span class="badge @Model.Status.Replace(" ", "").ToLower()">@Model.Status</span></dd>
+
+    <dt>@Html.DisplayNameFor(m => m.RequestDate)</dt>
+    <dd>@Model.RequestDate.ToString("dd MMM yyyy HH:mm")</dd>
+</dl>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.RequestId }, new { @class = "btn" })
+    @Html.ActionLink("Back to List", "Index", new { }, new { @class = "btn btn-light" })
+</p>

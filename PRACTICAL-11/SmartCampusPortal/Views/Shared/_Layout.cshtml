@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Smart Campus Service Portal</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Segoe UI, Arial, sans-serif; background: #f4f6f9; color: #222; }
+        header { background: #1b3a6b; color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 28px; }
+        header .brand { font-size: 18px; font-weight: 600; }
+        header nav a { color: #dbe6ff; text-decoration: none; margin-right: 18px; }
+        header nav a:hover { color: #fff; text-decoration: underline; }
+        main { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+        footer { text-align: center; color: #777; font-size: 13px; padding: 20px; }
+        h2 { margin-top: 0; color: #1b3a6b; }
+
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 9px 10px; border-bottom: 1px solid #e0e4ea; text-align: left; vertical-align: top; }
+        th { background: #e9eef7; }
+
+        .btn { display: inline-block; background: #1b3a6b; color: #fff; border: 0; padding: 8px 16px;
+               border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 14px; }
+        .btn:hover { background: #12294d; }
+        .btn-light { background: #e3e7ee; color: #222; }
+        .btn-light:hover { background: #d3d9e3; }
+        .linkbtn { background: none; border: 0; padding: 0; color: #b3261e; cursor: pointer; font-size: 14px; text-decoration: underline; }
+        .inline { display: inline; }
+
+        .alert { background: #e3f6e8; border: 1px solid #9fd4ad; padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; }
+        .error, .field-validation-error { color: #b3261e; font-size: 13px; }
+        .validation-summary-errors { color: #b3261e; margin-bottom: 10px; }
+
+        .filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+        input[type=text], select, textarea { width: 100%; max-width: 420px; padding: 7px; border: 1px solid #b8c0cc; border-radius: 4px; font: inherit; }
+        .filters input[type=text] { width: 280px; }
+        .filters select { width: 160px; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-weight: 600; margin-bottom: 4px; }
+
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; }
+        .pending { background: #fff1cc; color: #7a5a00; }
+        .inprogress { background: #dbeafe; color: #1d4ed8; }
+        .completed { background: #d8f3e0; color: #1b6b3a; }
+        .high { color: #b3261e; font-weight: 600; }
+
+        .cards { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+        .card { flex: 1; min-width: 150px; background: #fff; border-radius: 6px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+        .card .num { font-size: 32px; font-weight: 700; color: #1b3a6b; }
+        .card .label { color: #666; font-size: 13px; }
+        .bar { background: #dfe4ec; border-radius: 8px; height: 16px; overflow: hidden; max-width: 500px; }
+        .fill { background: #2e9e5b; height: 100%; }
+        dl { background: #fff; padding: 16px; border-radius: 6px; max-width: 600px; }
+        dt { font-weight: 600; margin-top: 10px; }
+        dd { margin-left: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <span class="brand">Smart Campus Service Portal</span>
+        <nav>
+            @Html.ActionLink("All Requests", "Index", "ServiceRequest")
+            @Html.ActionLink("New Request", "Create", "ServiceRequest")
+            @Html.ActionLink("Dashboard", "Dashboard", "ServiceRequest")
+            <a href="@Url.Content("~/api/ServiceApi")" target="_blank">API (JSON)</a>
+        </nav>
+    </header>
+
+    <main>
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert">@TempData["Message"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer>Smart Campus Service Portal &middot; ASP.NET MVC 5 + SQL Server + Web API</footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

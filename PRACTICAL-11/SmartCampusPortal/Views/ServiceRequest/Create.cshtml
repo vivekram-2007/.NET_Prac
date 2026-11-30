@@ -1,0 +1,15 @@
+@model SmartCampusPortal.Models.ServiceRequest
+@{
+    ViewBag.Title = "New Request";
+}
+
+<h2>Submit a Service Request</h2>
+
+@using (Html.BeginForm("Create", "ServiceRequest", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.Partial("_RequestForm", Model)
+
+    <input type="submit" value="Submit Request" class="btn" />
+    @Html.ActionLink("Cancel", "Index", new { }, new { @class = "btn btn-light" })
+}

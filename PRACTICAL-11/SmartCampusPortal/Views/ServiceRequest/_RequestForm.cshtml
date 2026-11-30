@@ -1,0 +1,38 @@
+@model SmartCampusPortal.Models.ServiceRequest
+@using SmartCampusPortal.Models
+
+@Html.ValidationSummary(true)
+
+<div class="field">
+    @Html.LabelFor(m => m.StudentName)
+    @Html.TextBoxFor(m => m.StudentName)
+    @Html.ValidationMessageFor(m => m.StudentName)
+</div>
+
+<div class="field">
+    @Html.LabelFor(m => m.Department)
+    @Html.TextBoxFor(m => m.Department)
+    @Html.ValidationMessageFor(m => m.Department)
+</div>
+
+<div class="field">
+    @Html.LabelFor(m => m.ServiceType)
+    @Html.DropDownListFor(m => m.ServiceType, new SelectList(Lookups.ServiceTypes, Model.ServiceType), "-- Select --")
+    @Html.ValidationMessageFor(m => m.ServiceType)
+</div>
+
+<div class="field">
+    @Html.LabelFor(m => m.Description)
+    @Html.TextAreaFor(m => m.Description, 4, 40, null)
+    @Html.ValidationMessageFor(m => m.Description)
+</div>
+
+<div class="field">
+    @Html.LabelFor(m => m.Priority)
+    @Html.DropDownListFor(m => m.Priority, new SelectList(Lookups.Priorities, Model.Priority))
+</div>
+
+<div class="field">
+    @Html.LabelFor(m => m.Status)
+    @Html.DropDownListFor(m => m.Status, new SelectList(Lookups.Statuses, Model.Status))
+</div>
