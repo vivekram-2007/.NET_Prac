@@ -1,0 +1,41 @@
+﻿@model List<_12_10.Models.Feedback>
+    @{ 
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+<!DOCTYPE html>
+<html>
+
+<body>
+    <div>
+        <h2>
+            Student Feedback List
+        </h2>
+        <table border="1">
+            <tr>
+                <th>Enroolment No</th>
+                <th>Student name</th>
+                <th>Subject</th>
+                <th>Rating</th>
+                <th>Comments</th>
+            </tr>
+            @foreach (var i in Model)
+            {
+                <tr>
+                    <td>@i.EnrollmentNo</td>
+                    <td>@i.StudentName</td>
+                    <td>@i.Subject</td>
+                    <td>@i.Rating</td>
+                    <td>@i.Comments</td>
+
+                </tr>
+}
+        </table>
+        <br />
+        @Html.ActionLink("Give Another Feedbackd", "Create", "Feedback")
+        <br /><br />
+        @Html.ActionLink("back to Home", "index", "Feedback")
+
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,19 @@
+﻿
+@{ 
+    Layout = "~/view/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width"/>
+    <title>home page</title>
+</head>
+<body>
+    @Html.Partial("_StudentInfo")
+    <div>
+        <p>@Html.ActionLink("Give Feedback", "Create", "Feedback")</p>
+        <p>@Html.ActionLink("view Feedback", "List", "Feedback")</p>
+
+    </div>
+</body>
+</html>
